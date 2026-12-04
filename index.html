@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Helpdesk Template</title>
+  <style>
+    :root{--ink:#202137;--muted:#85869b;--line:#ececf3;--purple:#6d5ce8;--soft:#f6f5ff;--sidebar:248px;--bg:#f7f8fc;--card:#fff}
+    [data-theme="dark"]{--ink:#ededf7;--muted:#a9aabd;--line:#35364c;--purple:#9b8df7;--soft:#302e48;--bg:#1d1e2d;--card:#272838}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    .d-none{display:none!important}
+    .w-100{width:100%!important}
+    .text-muted{color:var(--muted)!important}
+    .mb-3{margin-bottom:16px}.mb-4{margin-bottom:24px}.mt-3{margin-top:16px}
+    .btn{border:1px solid transparent;border-radius:8px;padding:9px 13px;font-size:12px;font-weight:650;background:transparent;color:inherit}
+    .btn-light{background:var(--card);border-color:var(--line)}
+    .btn-outline-secondary{border-color:var(--line);color:var(--ink)}
+    .btn-gradient-primary{color:#fff;background:linear-gradient(135deg,#806af3,#5f49d9)}
+    .btn-sm{padding:7px 10px}
+    .form-label{display:block;font-size:12px;font-weight:650;margin-bottom:6px}
+    .form-control,.form-select{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:10px 12px;font-size:12px}
+    .form-control:focus,.form-select:focus{outline:none;border-color:#9d91f2;box-shadow:0 0 0 3px #ebe8ff}
+    textarea.form-control{resize:vertical}
+    .brand-mark{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:13px;color:#fff;background:linear-gradient(135deg,#806af3,#5f49d9);font-size:21px}
+    .side-brand{display:flex;align-items:center;gap:12px;padding:0 10px 30px;color:var(--ink);text-decoration:none}
+    .side-brand b,.side-brand small{display:block}.side-brand b{font-size:16px}.side-brand small{color:var(--muted);font-size:11px}
+    .eyebrow,.side-caption{font-size:10px;font-weight:750;letter-spacing:1.3px;color:#9a9bad;text-transform:uppercase}
+    .side-caption{padding:8px 12px 10px}
+    .public-wrap{min-height:100vh;padding:0 7vw}
+    .public-header{height:86px;display:flex;align-items:center;justify-content:space-between}
+    .public-header .side-brand{padding:0}
+    .public-actions{display:flex;gap:8px}
+    .theme-toggle{display:inline-flex;align-items:center;gap:7px}
+    .public-hero{min-height:calc(100vh - 150px);display:grid;grid-template-columns:minmax(260px,.8fr) minmax(420px,540px);align-items:center;gap:8vw;padding:35px 0}
+    .public-hero h1{font-size:54px;line-height:1.05;margin:12px 0 18px;letter-spacing:-2px}
+    .public-hero h1 span{color:var(--purple)}
+    .public-hero>div>p{max-width:500px;line-height:1.7;color:var(--muted)}
+    .public-promise{display:flex;align-items:center;gap:9px;margin-top:22px;font-size:12px;color:var(--muted)}
+    .public-promise i{color:var(--purple)}
+    .public-footer{height:64px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:11px}
+    .public-footer span{padding:0 7px}
+    .panel,.metric-card,.report-card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+    .panel{padding:21px 22px;margin-bottom:20px}
+    .public-form-panel{padding:28px}
+    .form-heading{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+    .form-heading h2{font-size:18px;margin:0 0 4px}.form-heading p{font-size:11px;color:var(--muted);margin:0}
+    .metric-icon{width:37px;height:37px;border-radius:11px;display:grid;place-items:center;font-size:18px}
+    .icon-purple{background:#f0edff;color:#735fe6}.icon-amber{background:#fff6e7;color:#e7a435}.icon-blue{background:#eaf4ff;color:#5597df}.icon-green{background:#e9f8f0;color:#43aa77}
+    .alert{border-radius:8px;padding:10px 12px;font-size:12px}.alert-danger{background:#fff0f1;color:#b84a55}.alert-success{background:#e9f8f0;color:#36825c}
+    .login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 15% 10%,#eeeaff 0,transparent 42%),var(--bg)}
+    .public-back{position:fixed;top:20px;left:20px}
+    #menuToggle{display:none}
+    .login-card{width:min(410px,100%);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:34px;box-shadow:0 18px 55px #32266b12}
+    .login-card h1{font-size:23px;margin:15px 0 3px}.login-card>p{font-size:12px;margin-bottom:24px}
+    .demo-hint{background:var(--soft);padding:12px;border-radius:8px;margin-top:18px;color:var(--muted);font-size:10px;line-height:1.8}
+    .app-shell{min-height:100vh}
+    .sidebar-panel{position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:var(--card);border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;z-index:10}
+    .side-link{display:flex;align-items:center;gap:12px;border:0;background:transparent;color:var(--muted);text-align:left;border-radius:9px;padding:11px 12px;margin:2px 0;font-size:13px;font-weight:600}
+    .side-link:hover,.side-link.active{background:var(--soft);color:var(--purple)}
+    .nav-count{margin-left:auto}
+    .sidebar-bottom{margin-top:auto;border-top:1px solid var(--line);padding:18px 8px 4px;color:var(--muted);font-size:11px}
+    .main-area{margin-left:var(--sidebar);min-height:100vh}
+    .topbar{height:72px;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:5}
+    .crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--ink)}
+    .user-menu{display:flex;align-items:center;gap:10px}.user-menu b,.user-menu small{display:block;font-size:11px}.user-menu small{color:var(--muted)}
+    .user-avatar{width:34px;height:34px;background:var(--soft);color:var(--purple);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px}
+    .content-area{padding:32px 36px;max-width:1500px;margin:auto}
+    .page-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+    .page-heading h2{font-size:26px;margin:7px 0 4px}.page-heading p,.panel-heading p{font-size:12px;color:var(--muted);margin:0}
+    .metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
+    .metric-card{padding:20px;position:relative}.metric-card small{display:block;color:var(--muted);font-size:12px}.metric-card strong{display:block;font-size:27px;margin:11px 0 2px}.metric-card .metric-icon{position:absolute;right:18px;top:17px}.metric-note{font-size:10px;color:var(--muted)}
+    .panel-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.panel-heading h3{font-size:15px;margin:0 0 5px}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);padding:11px 10px}td{padding:13px 10px;border-top:1px solid var(--line)}.ticket-title{font-weight:650;cursor:pointer}.ticket-sub{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+    .badge{font-size:10px;padding:5px 8px;border-radius:20px;font-weight:650;white-space:nowrap}.open{background:#fff5df;color:#b78019}.progress{background:#eaf3ff;color:#4788ca}.closed{background:#e8f6ee;color:#36825c}.low{background:#f0f1f5;color:#727384}.medium{background:#eaf3ff;color:#4788ca}.high{background:#fff1e7;color:#ca7731}.urgent{background:#ffebed;color:#ce5361}
+    .filter-row{display:flex;gap:10px;margin-bottom:14px}.filter-row .form-control{max-width:350px}.filter-row .form-select{max-width:180px}
+    .report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.report-card{padding:20px}.report-card h3{font-size:14px;margin:0 0 16px}.report-row{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0;font-size:12px}.report-row b{color:var(--purple)}
+    .toast-message{position:fixed;top:84px;right:24px;z-index:40;background:#26263b;color:white;padding:11px 16px;border-radius:8px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s}.toast-message.show{opacity:1}
+    .empty-state{text-align:center;padding:35px 10px;color:var(--muted);font-size:12px}
+    .modal-backdrop{position:fixed;inset:0;background:#17172b55;z-index:50}.modal{position:fixed;inset:0;z-index:51;display:grid;place-items:center;padding:20px}.modal-card{width:min(720px,100%);max-height:85vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}.modal-header,.modal-footer{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}.modal-footer{border:0;border-top:1px solid var(--line);justify-content:flex-end}.modal-title{font-size:16px;margin:0}.modal-body{padding:20px}.close-btn{border:0;background:transparent;color:var(--muted);font-size:20px}
+    @media(max-width:1000px){.sidebar-panel{width:220px}.main-area{margin-left:220px}.content-area{padding:25px 22px}.metric-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:800px){.public-wrap{padding:0 18px}.public-hero{grid-template-columns:1fr;gap:30px;padding:32px 0}.public-hero h1{font-size:42px}.public-header{height:72px}.public-actions .btn-light span{display:none}}
+    @media(max-width:767px){.sidebar-panel{transform:translateX(-100%);transition:transform .2s;width:248px}.sidebar-panel.open{transform:translateX(0);box-shadow:0 0 0 100vw #17172b55}.main-area{margin-left:0}.topbar{padding:0 14px;height:62px}.crumb{display:none}.content-area{padding:22px 14px}.metric-grid{gap:9px}.metric-card{padding:15px}.page-heading h2{font-size:23px}.filter-row{flex-wrap:wrap}.filter-row .form-control,.filter-row .form-select{max-width:none;flex:1 1 45%}.report-grid{grid-template-columns:1fr}.user-menu>div{display:none}.public-actions #openLogin{max-width:180px}}
+  </style>
+</head>
+<body>
+  <main id="publicScreen" class="public-wrap">
+    <header class="public-header">
+      <a class="side-brand" href="#"><span class="brand-mark">◎</span><span><b>Helpdesk</b><small>IT Support</small></span></a>
+      <div class="public-actions">
+        <button class="btn btn-light theme-toggle" type="button">☾ <span>Dark theme</span></button>
+        <button id="openLogin" class="btn btn-outline-secondary">IT Staff / Admin login →</button>
+      </div>
+    </header>
+    <section class="public-hero">
+      <div>
+        <span class="eyebrow">IT Support • Request Help</span>
+        <h1>How can we<br><span>help you today?</span></h1>
+        <p>Submit a support request and our IT team will review it. Include enough detail to help us resolve the issue quickly.</p>
+        <div class="public-promise"><b>✓</b><span>Your request goes directly to the IT support team.</span></div>
+      </div>
+      <div class="panel public-form-panel">
+        <div class="form-heading"><span class="metric-icon icon-purple">✦</span><div><h2>Submit a ticket</h2><p>All fields marked * are required.</p></div></div>
+        <form id="publicTicketForm">
+          <div class="mb-3"><label class="form-label">Your name</label><input class="form-control" name="name" maxlength="100" placeholder="Optional"></div>
+          <div class="mb-3"><label class="form-label">Email address</label><input class="form-control" name="email" type="email" maxlength="254" placeholder="Optional, for follow-up"></div>
+          <div class="mb-3"><label class="form-label">Ticket title *</label><input class="form-control" name="title" maxlength="160" required placeholder="Briefly describe the issue"></div>
+          <div class="mb-3"><label class="form-label">Description *</label><textarea class="form-control" name="description" rows="5" maxlength="10000" required placeholder="What happened? Include any details that may help us."></textarea></div>
+          <button class="btn btn-gradient-primary w-100" type="submit">➤ Send support request</button>
+          <div id="publicSuccess" class="alert alert-success mt-3 d-none"></div>
+        </form>
+      </div>
+    </section>
+    <footer class="public-footer">Helpdesk Ticketing System <span>•</span> IT support for your workplace</footer>
+  </main>
+
+  <div id="loginScreen" class="login-wrap d-none">
+    <button id="backToPublic" class="btn btn-light public-back">← Public ticket form</button>
+    <form id="loginForm" class="login-card">
+      <div class="brand-mark">◎</div><h1>Helpdesk</h1><p class="text-muted">Sign in to your support workspace</p>
+      <label class="form-label" for="loginUser">Username</label><input id="loginUser" class="form-control mb-3" value="admin" required>
+      <label class="form-label" for="loginPassword">Password</label><input id="loginPassword" class="form-control mb-3" type="password" value="template" required>
+      <button class="btn btn-gradient-primary w-100" type="submit">Sign in</button>
+      <div class="demo-hint">Demo account: <b>admin</b><br>Password: <b>template</b></div>
+    </form>
+  </div>
+
+  <div id="app" class="app-shell d-none">
+    <aside class="sidebar-panel" id="appSidebar">
+      <a class="side-brand" href="#"><span class="brand-mark">◎</span><span><b>Helpdesk</b><small>Ticketing System</small></span></a>
+      <div class="side-caption">Workspace</div>
+      <button class="side-link active" data-view="overview">▦ Overview</button>
+      <button class="side-link" data-view="tickets">◫ Tickets <span id="navTicketCount" class="nav-count">4</span></button>
+      <button class="side-link" data-view="users">♙ User management</button>
+      <button class="side-link" data-view="reports">▥ Reports</button>
+      <div class="sidebar-bottom">◆ Secure support workspace</div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button id="menuToggle" class="btn btn-light d-none">☰</button>
+        <div class="crumb">Support workspace / <b id="currentSection">Overview</b></div>
+        <div class="user-menu"><button class="btn btn-light theme-toggle">☾ <span>Dark theme</span></button><div class="user-avatar">WA</div><div><b>Workspace Admin</b><small>Admin</small></div><button id="logoutBtn" class="btn btn-light btn-sm">Sign out</button></div>
+      </header>
+      <div class="content-area">
+        <div id="toast" class="toast-message"></div>
+        <section class="view" id="view-overview">
+          <div class="page-heading"><div><span class="eyebrow">Your service desk</span><h2>Good day, <span>Workspace Admin</span></h2><p>Track support requests and keep work moving.</p></div></div>
+          <div class="metric-grid">
+            <article class="metric-card"><span class="metric-icon icon-purple">◫</span><small>Total tickets</small><strong>4</strong><span class="metric-note">In your workspace</span></article>
+            <article class="metric-card"><span class="metric-icon icon-amber">◷</span><small>Open</small><strong>2</strong><span class="metric-note">Waiting for action</span></article>
+            <article class="metric-card"><span class="metric-icon icon-blue">◉</span><small>In progress</small><strong>1</strong><span class="metric-note">Currently being handled</span></article>
+            <article class="metric-card"><span class="metric-icon icon-green">✓</span><small>Closed</small><strong>1</strong><span class="metric-note">Completed requests</span></article>
+          </div>
+          <div class="panel"><div class="panel-heading"><div><h3>Recent tickets</h3><p>Latest requests and updates</p></div><button class="btn btn-outline-secondary btn-sm" data-view="tickets">View all tickets →</button></div><div id="recentTickets"></div></div>
+        </section>
+        <section class="view d-none" id="view-tickets">
+          <div class="page-heading"><div><span class="eyebrow">Request tracker</span><h2>Tickets</h2><p>Review requests, ownership, and progress.</p></div></div>
+          <div class="panel"><div class="filter-row"><input id="ticketSearch" class="form-control" placeholder="Search tickets"><select id="statusFilter" class="form-select"><option value="">All statuses</option><option>Open</option><option>In Progress</option><option>Closed</option></select><select id="priorityFilter" class="form-select"><option value="">All priorities</option><option>Low</option><option>Medium</option><option>High</option><option>Urgent</option></select></div><div id="ticketList"></div></div>
+        </section>
+        <section class="view d-none" id="view-users">
+          <div class="page-heading"><div><span class="eyebrow">Administration</span><h2>Users</h2><p>Manage Admin and IT Staff accounts.</p></div><button class="btn btn-gradient-primary" id="addUserBtn">＋ Add user</button></div>
+          <div class="metric-grid"><article class="metric-card"><small>Total users</small><strong>3</strong></article><article class="metric-card"><small>Administrators</small><strong>1</strong></article><article class="metric-card"><small>IT staff</small><strong>2</strong></article><article class="metric-card"><small>Active users</small><strong>3</strong></article></div>
+          <div class="panel"><div id="userList"></div></div>
+        </section>
+        <section class="view d-none" id="view-reports">
+          <div class="page-heading"><div><span class="eyebrow">Service insights</span><h2>Reports</h2><p>Ticket summaries by status, priority, requester, and category.</p></div></div>
+          <div class="report-grid"><article class="report-card"><h3>Tickets by status</h3><div class="report-row"><span>Open</span><b>2</b></div><div class="report-row"><span>In progress</span><b>1</b></div><div class="report-row"><span>Closed</span><b>1</b></div></article><article class="report-card"><h3>Tickets by priority</h3><div class="report-row"><span>Low</span><b>1</b></div><div class="report-row"><span>Medium</span><b>1</b></div><div class="report-row"><span>High</span><b>1</b></div><div class="report-row"><span>Urgent</span><b>1</b></div></article></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="ticketModal" class="d-none">
+    <div class="modal-backdrop"></div>
+    <div class="modal"><div class="modal-card"><div class="modal-header"><div><div class="eyebrow" id="modalTicketNumber"></div><h5 class="modal-title" id="modalTicketTitle"></h5></div><button class="close-btn" data-close-modal>×</button></div><div class="modal-body" id="ticketDetail"></div></div></div>
+  </div>
+
+  <script>
+    const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+    const tickets=[
+      {id:1,title:'Cannot connect to Wi-Fi',requester:'Maya Chen',email:'maya@example.com',priority:'High',status:'Open',updated:'Nov 23, 2026'},
+      {id:2,title:'Install accounting software',requester:'Jordan Lee',email:'jordan@example.com',priority:'Medium',status:'In Progress',updated:'Nov 22, 2026'},
+      {id:3,title:'Laptop screen flickering',requester:'Sam Rivera',email:'sam@example.com',priority:'Urgent',status:'Open',updated:'Nov 21, 2026'},
+      {id:4,title:'Password reset',requester:'Taylor Smith',email:'taylor@example.com',priority:'Low',status:'Closed',updated:'Nov 20, 2026'}
+    ];
+    const statusClass=s=>s==='In Progress'?'progress':s.toLowerCase();
+    const priorityClass=s=>s.toLowerCase();
+    function setTheme(theme){document.documentElement.dataset.theme=theme;$$('.theme-toggle').forEach(b=>b.innerHTML=(theme==='dark'?'☀':'☾')+' <span>'+ (theme==='dark'?'Light':'Dark')+' theme</span>')}
+    setTheme(localStorage.getItem('template-theme')||'light');
+    $$('.theme-toggle').forEach(b=>b.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';localStorage.setItem('template-theme',next);setTheme(next)}));
+    function flash(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+    function table(rows){if(!rows.length)return '<div class="empty-state">No tickets to show yet.</div>';return '<div class="table-wrap"><table><thead><tr><th>Ticket</th><th>Requester</th><th>Priority</th><th>Status</th><th>Updated</th></tr></thead><tbody>'+rows.map(t=>`<tr><td><span class="ticket-title" data-ticket="${t.id}">${t.title}</span><span class="ticket-sub">HD-${String(t.id).padStart(5,'0')}</span></td><td>${t.requester}<span class="ticket-sub">${t.email}</span></td><td><span class="badge ${priorityClass(t.priority)}">${t.priority}</span></td><td><span class="badge ${statusClass(t.status)}">${t.status}</span></td><td>${t.updated}</td></tr>`).join('')+'</tbody></table></div>'}
+    function renderTickets(){const q=$('#ticketSearch').value.toLowerCase(),s=$('#statusFilter').value,p=$('#priorityFilter').value;const rows=tickets.filter(t=>(!q||(t.title+' '+t.requester).toLowerCase().includes(q))&&(!s||t.status===s)&&(!p||t.priority===p));$('#recentTickets').innerHTML=table(tickets.slice(0,3));$('#ticketList').innerHTML=table(rows)}
+    renderTickets();
+    $('#ticketSearch').addEventListener('input',renderTickets);$('#statusFilter').addEventListener('change',renderTickets);$('#priorityFilter').addEventListener('change',renderTickets);
+    function go(name){$$('.view').forEach(v=>v.classList.add('d-none'));$('#view-'+name).classList.remove('d-none');$$('.side-link').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('#currentSection').textContent=({overview:'Overview',tickets:'Tickets',users:'User management',reports:'Reports'})[name];$('#appSidebar').classList.remove('open')}
+    $$('[data-view]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
+    $('#openLogin').addEventListener('click',()=>{$('#publicScreen').classList.add('d-none');$('#loginScreen').classList.remove('d-none')});
+    $('#backToPublic').addEventListener('click',()=>{$('#loginScreen').classList.add('d-none');$('#publicScreen').classList.remove('d-none')});
+    $('#loginForm').addEventListener('submit',e=>{e.preventDefault();$('#loginScreen').classList.add('d-none');$('#app').classList.remove('d-none');flash('Welcome to the demo workspace')});
+    $('#logoutBtn').addEventListener('click',()=>{$('#app').classList.add('d-none');$('#publicScreen').classList.remove('d-none')});
+    $('#menuToggle').addEventListener('click',()=>$('#appSidebar').classList.toggle('open'));
+    $('#publicTicketForm').addEventListener('submit',e=>{e.preventEvent?.();e.preventDefault();const s=$('#publicSuccess');s.textContent='Ticket submitted successfully. This is demo-only behavior.';s.classList.remove('d-none');e.target.reset();setTimeout(()=>s.classList.add('d-none'),5000)});
+    function closeModal(){const m=$('#ticketModal');m.classList.add('d-none')}
+    $$('[data-close-modal],.modal-backdrop').forEach(b=>b.addEventListener('click',closeModal));
+    document.addEventListener('click',e=>{const b=e.target.closest('[data-ticket]');if(!b)return;const t=tickets.find(x=>x.id===Number(b.dataset.ticket));$('#modalTicketNumber').textContent=`HD-${String(t.id).padStart(5,'0')} • ${t.status}`;$('#modalTicketTitle').textContent=t.title;$('#ticketDetail').innerHTML=`<div class="eyebrow">Description</div><p>${t.title} submitted by ${t.requester}. Replace this sample detail with your system data.</p><div class="filter-row"><select class="form-select"><option>${t.status}</option><option>Open</option><option>In Progress</option><option>Closed</option></select><select class="form-select"><option>${t.priority}</option><option>Low</option><option>Medium</option><option>High</option><option>Urgent</option></select></div>`;$('#ticketModal').classList.remove('d-none')});
+    $('#addUserBtn').addEventListener('click',()=>flash('Add-user form placeholder'));
+    $('#userList').innerHTML='<div class="table-wrap"><table><thead><tr><th>Name</th><th>Username</th><th>Category</th><th>Status</th></tr></thead><tbody><tr><td>Workspace Admin</td><td>admin</td><td>Admin</td><td><span class="badge closed">Active</span></td></tr><tr><td>IT Support One</td><td>itstaff1</td><td>IT Staff</td><td><span class="badge closed">Active</span></td></tr><tr><td>IT Support Two</td><td>itstaff2</td><td>IT Staff</td><td><span class="badge closed">Active</span></td></tr></tbody></table></div>';
+  </script>
+</body>
+</html>
