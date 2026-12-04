@@ -72,7 +72,7 @@
                         <input id="file" name="file" type="file" class="form-control">
                         <div class="form-text">Maximum file size: 10 MB.</div>
                     </div>
-                    <div class="col-12 d-flex flex-wrap gap-2 pt-2">
+                    <div class="col-12 d-flex flex-column flex-sm-row gap-2 pt-2">
                         <button class="btn btn-primary" type="submit"><i class="bi bi-cloud-arrow-up me-1"></i>Upload and submit</button>
                         <a href="{{ route('documents.index') }}" class="btn btn-outline-secondary">Cancel</a>
                     </div>

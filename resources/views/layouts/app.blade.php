@@ -78,6 +78,7 @@
 
         body {
             min-height: 100vh;
+            overflow-x: hidden;
             background: var(--canvas);
             color: var(--ink);
             font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -148,9 +149,12 @@
 
         .navbar-toggler {
             border-color: var(--form-line);
-            border-radius: 14px;
+            border-radius: 999px;
             padding: 8px 10px;
             color: var(--ink);
+            background: var(--soft);
+            min-width: 44px;
+            min-height: 44px;
         }
 
         .navbar-toggler i {
@@ -529,6 +533,7 @@
             border-radius: 999px;
             font-size: .78rem;
             font-weight: 600;
+            white-space: nowrap;
         }
 
         .status-pending { background: #FEF3C7; color: #92400E; }
@@ -578,7 +583,18 @@
             color: var(--accent-ink);
         }
 
-        @media (max-width: 1199.98px) {
+        @media (min-width: 992px) and (max-width: 1199.98px) {
+            .app-header-inner { flex-wrap: nowrap; padding-right: 16px; padding-left: 16px; }
+            .navbar-collapse { gap: 6px; min-width: 0; }
+            .nav-pill { flex-wrap: nowrap; gap: 0; }
+            .nav-pill .nav-link { padding: 9px 7px; font-size: .7rem; }
+            .profile-actions { gap: 5px; }
+            .profile-pill { gap: 5px; padding-right: 7px; }
+            .profile-name { max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+            .profile-actions .btn { padding-right: 10px; padding-left: 10px; }
+        }
+
+        @media (max-width: 991.98px) {
             .app-header-inner {
                 row-gap: 12px;
             }
@@ -596,7 +612,17 @@
             }
 
             .profile-actions {
-                justify-content: space-between;
+                justify-content: flex-start;
+                flex-wrap: wrap;
+            }
+
+            .btn {
+                min-height: 40px;
+            }
+
+            .page-heading h1,
+            .dashboard-heading h1 {
+                overflow-wrap: anywhere;
             }
         }
 
@@ -614,6 +640,15 @@
             .nav-pill .nav-link {
                 padding: 8px 10px;
                 font-size: .72rem;
+            }
+
+            .filter-pill-tabs {
+                flex-direction: column;
+                border-radius: 20px;
+            }
+
+            .filter-pill-tab {
+                min-height: 40px;
             }
 
             .card-body {
@@ -637,6 +672,7 @@
             }
 
             .no-print,
+            .kpi-row,
             nav,
             footer,
             .pagination {
@@ -644,8 +680,8 @@
             }
 
             body {
-                background: #fff;
-                color: #000;
+                background: #fff !important;
+                color: #000 !important;
             }
 
             main.container {
@@ -667,12 +703,16 @@
                 --bs-table-bg: #fff;
                 --bs-table-border-color: #ddd;
             }
+
+            .table-responsive { overflow: visible !important; }
+            .badge-status { background: transparent !important; color: #000 !important; border: 1px solid #777; }
+            .text-secondary { color: #333 !important; }
         }
     </style>
     @stack('styles')
 </head>
 <body>
-    <nav class="navbar navbar-expand-xl app-header no-print">
+    <nav class="navbar navbar-expand-lg app-header no-print">
         <div class="container app-header-inner">
             <a class="brand" href="{{ route('dashboard') }}" aria-label="e-Office dashboard">
                 <span class="brand-mark" aria-hidden="true"><i class="bi bi-file-earmark-text"></i></span>
@@ -689,7 +729,7 @@
                     @if(auth()->user()->isAdmin())
                         <a class="nav-link @if(request()->routeIs('admin.documents.*')) is-active @endif" href="{{ route('admin.documents.pending') }}">Review</a>
                         <a class="nav-link @if(request()->routeIs('admin.users.*')) is-active @endif" href="{{ route('admin.users.index') }}">Users</a>
-                        <a class="nav-link @if(request()->routeIs('admin.reports.*')) is-active @endif" href="{{ route('admin.reports.index') }}">Reports</a>
+                        <a class="nav-link @if(request()->routeIs('admin.reports.*', 'reports.*')) is-active @endif" href="{{ route('reports.index') }}">Reports</a>
                         <a class="nav-link @if(request()->routeIs('admin.activity-logs.*')) is-active @endif" href="{{ route('admin.activity-logs.index') }}">Activity logs</a>
                     @endif
                 </div>

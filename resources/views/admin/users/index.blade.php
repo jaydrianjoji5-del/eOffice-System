@@ -2,7 +2,7 @@
 @section('title', 'Users & Logs')
 @section('section', 'Users')
 @section('content')
-    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4"><div><h1 class="h3 mb-1">Users</h1><p class="text-secondary mb-0">Manage Admin and Staff accounts, roles, and active status.</p></div><div class="d-flex gap-2"><a href="{{ route('admin.activity-logs.index') }}" class="btn btn-outline-secondary">Activity logs</a><a href="{{ route('admin.users.create') }}" class="btn btn-primary">Add user</a></div></div>
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4"><div><h1 class="h3 mb-1">Users</h1><p class="text-secondary mb-0">Manage Admin and Staff accounts, roles, and active status.</p></div><div class="d-flex flex-column flex-sm-row gap-2"><a href="{{ route('admin.activity-logs.index') }}" class="btn btn-outline-secondary">Activity logs</a><a href="{{ route('admin.users.create') }}" class="btn btn-primary">Add user</a></div></div>
     <section class="card shadow-sm border-0"><div class="card-body">
         <form method="GET" class="row g-2 mb-3">
             <div class="col-md-5"><input name="search" class="form-control" value="{{ request('search') }}" placeholder="Search username or email"></div>

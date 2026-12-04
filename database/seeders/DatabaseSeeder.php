@@ -40,6 +40,19 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        Task::query()
+            ->where('Task_Description', 'Prepare workstation refresh checklist.')
+            ->where('User_ID', $staff1->getKey())
+            ->delete();
+
+        Document::query()
+            ->whereIn('Title', [
+                'Workstation Refresh',
+                'Returned Equipment Request',
+                'External Vendor Service Request',
+            ])
+            ->delete();
+
         $documents = [
             [
                 'Title' => 'Quarterly ICT Service Advisory',
@@ -48,31 +61,6 @@ class DatabaseSeeder extends Seeder
                 'Status' => 'Approved',
                 'Uploaded_By' => $staff1->getKey(),
                 'Approved_By' => $admin->getKey(),
-            ],
-            [
-                'Title' => 'Workstation Refresh',
-                'Types' => 'Internal Memo (Actionable)',
-                'Description' => 'A sample authorized memo linked to staff tasks.',
-                'Status' => 'Authorized',
-                'Uploaded_By' => $staff2->getKey(),
-                'Approved_By' => $admin->getKey(),
-            ],
-            [
-                'Title' => 'External Vendor Service Request',
-                'Types' => 'External Letter',
-                'Description' => 'A sample external letter awaiting administrator review.',
-                'Status' => 'Pending',
-                'Uploaded_By' => $staff1->getKey(),
-                'Approved_By' => null,
-            ],
-            [
-                'Title' => 'Returned Equipment Request',
-                'Types' => 'Internal Memo (Actionable)',
-                'Description' => 'A sample memo demonstrating a rejected review.',
-                'Status' => 'Rejected',
-                'Revision_Notes' => 'Please include the asset tag and requested completion date.',
-                'Uploaded_By' => $staff2->getKey(),
-                'Approved_By' => null,
             ],
         ];
 
@@ -84,12 +72,6 @@ class DatabaseSeeder extends Seeder
             );
             $createdDocuments[$document->Title] = $document;
         }
-
-        $task = Task::query()->updateOrCreate(
-            ['Task_Description' => 'Prepare workstation refresh checklist.', 'User_ID' => $staff1->getKey()],
-            ['Status' => 'Assigned']
-        );
-        $task->documents()->sync([$createdDocuments['Workstation Refresh']->getKey()]);
 
         Task::query()->updateOrCreate(
             ['Task_Description' => 'Review the approved ICT service advisory.', 'User_ID' => $staff2->getKey()],

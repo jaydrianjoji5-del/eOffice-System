@@ -51,11 +51,11 @@
                     <select id="taskDocument" name="document_id" class="form-select">
                         <option value="">All documents</option>
                         @foreach($filterDocuments as $document)
-                            <option value="{{ $document->getKey() }}" @selected((string) $documentId === (string) $document->getKey())>{{ $document->Title }}</option>
+                            <option value="{{ $document->getKey() }}" @selected((string) $documentId === (string) $document->getKey())>#{{ $document->getKey() }} - {{ $document->Title }}</option>
                         @endforeach
                     </select>
                 </div>
-                <div class="col-md-2 d-flex gap-2">
+                <div class="col-12 col-md-auto d-flex flex-column flex-sm-row gap-2">
                     <button class="btn btn-primary" type="submit">Apply</button>
                     <a class="btn btn-outline-secondary" href="{{ route('tasks.index', $status ? ['status' => $status] : []) }}">Clear</a>
                 </div>
@@ -74,7 +74,7 @@
                                 <div class="d-flex flex-wrap gap-2">
                                     @forelse($task->documents as $document)
                                         <a class="document-link-pill" href="{{ route('documents.show', $document) }}">
-                                            <i class="bi bi-file-earmark-text" aria-hidden="true"></i>{{ $document->Title }}
+                                            <i class="bi bi-file-earmark-text" aria-hidden="true"></i>#{{ $document->getKey() }} - {{ $document->Title }}
                                         </a>
                                     @empty
                                         <span class="text-secondary">—</span>
@@ -82,7 +82,7 @@
                                 </div>
                             </td>
                             @if(auth()->user()->isAdmin())<td>{{ $task->assignedUser->Username }}</td>@endif
-                            <td><x-status-badge :status="$task->Status" /></td>
+                            <td class="text-nowrap"><x-status-badge :status="$task->Status" /></td>
                             <td>{{ $task->updated_at->format('M j, Y') }}</td>
                             <td class="text-nowrap">
                                 @if(auth()->user()->isStaff() && $task->Status === 'Assigned')
@@ -120,7 +120,7 @@
                                 <select id="Document_ID" name="Document_ID" class="form-select" required>
                                     <option value="">Select an authorized document</option>
                                     @foreach($documents as $document)
-                                        <option value="{{ $document->getKey() }}" @selected(old('Document_ID') == $document->getKey())>{{ $document->Title }} ({{ $document->Types }})</option>
+                                        <option value="{{ $document->getKey() }}" @selected(old('Document_ID') == $document->getKey())>#{{ $document->getKey() }} - {{ $document->Title }} ({{ $document->Types }})</option>
                                     @endforeach
                                 </select>
                                 @if($documents->isEmpty())<div class="form-text text-danger">No authorized documents are currently available.</div>@endif

@@ -91,7 +91,7 @@
                         @endforeach
                     </select>
                 </div>
-                <div class="col-sm-6 col-lg-4 d-flex gap-2">
+                <div class="col-sm-6 col-lg-4 d-flex flex-column flex-sm-row gap-2">
                     <button class="btn btn-primary" type="submit">Apply</button>
                     <a class="btn btn-outline-secondary" href="{{ route('documents.index', ['tab' => $activeTab]) }}">Clear</a>
                 </div>
@@ -121,16 +121,16 @@
                             </td>
                             <td>{{ $document->Types }}</td>
                             <td>{{ $document->uploader?->Username ?? '—' }}</td>
-                            <td><x-status-badge :status="$document->Status" /></td>
-                            <td>
+                            <td class="text-nowrap"><x-status-badge :status="$document->Status" /></td>
+                            <td class="text-nowrap">
                                 @if($hasDocumentAccess)
                                     <div>{{ $document->created_at->format('M j, Y') }}</div>
                                     <div class="small text-secondary">Updated {{ $document->updated_at->format('M j, Y') }}</div>
                                 @endif
                             </td>
-                            <td>
+                            <td class="text-nowrap">
                                 @if($hasDocumentAccess)
-                                    <div class="d-flex flex-wrap gap-2">
+                                    <div class="d-flex gap-2">
                                         <a class="btn btn-sm btn-outline-secondary" href="{{ route('documents.show', $document) }}">View</a>
                                         @if($document->File_Path)
                                             <a class="btn btn-sm btn-outline-primary" href="{{ route('documents.download', $document) }}">Download</a>

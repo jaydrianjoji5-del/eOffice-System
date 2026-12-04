@@ -14,7 +14,7 @@
                         <x-status-badge status="Pending" />
                     </div>
                     @if($document->Description)<p class="mt-3 mb-0">{{ $document->Description }}</p>@endif
-                    <div class="d-flex gap-2 mt-3">
+                    <div class="d-flex flex-column flex-sm-row gap-2 mt-3">
                         @if($document->File_Path)
                             <a href="{{ route('documents.download', $document) }}" class="btn btn-sm btn-outline-secondary">Download attachment</a>
                         @endif

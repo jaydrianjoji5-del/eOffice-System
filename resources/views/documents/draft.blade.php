@@ -59,7 +59,7 @@
                             @csrf
                             @method('PATCH')
                             <label class="form-label" for="replacementFile">Replace attachment</label>
-                            <div class="input-group">
+                            <div class="input-group draft-file-input">
                                 <input id="replacementFile" class="form-control" type="file" name="file" required>
                                 <button class="btn btn-outline-secondary" type="submit">Replace</button>
                             </div>
@@ -86,7 +86,7 @@
                     @if($isEditable && $isAuthor)
                         <form class="row g-2 align-items-end" method="POST" action="{{ route('documents.draft.collaborators', $document) }}">
                             @csrf
-                            <div class="col">
+                            <div class="col-12 col-sm">
                                 <label class="form-label" for="collaboratorUser">Invite active Staff</label>
                                 <select id="collaboratorUser" class="form-select" name="User_ID" required>
                                     <option value="">Select a staff member</option>
@@ -95,7 +95,7 @@
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="col-auto">
+                            <div class="col-12 col-sm-auto">
                                 <button class="btn btn-outline-secondary" type="submit" @disabled($collaboratorCandidates->isEmpty())>Add collaborator</button>
                             </div>
                             @error('User_ID')<div class="col-12 text-danger small">{{ $message }}</div>@enderror
@@ -144,7 +144,7 @@
                     <div class="draft-task-list">
                         @forelse($document->tasks as $task)
                             <article class="draft-task-row">
-                                <div class="d-flex justify-content-between align-items-start gap-3">
+                                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start gap-3">
                                     <div>
                                         <div class="fw-semibold">{{ $task->Task_Description }}</div>
                                         <div class="small text-secondary">Assigned to {{ $task->assignedUser?->Username ?? '—' }}</div>
@@ -197,7 +197,7 @@
                     >
                         @forelse($document->comments as $comment)
                             <article class="draft-comment" data-comment-id="{{ $comment->getKey() }}">
-                                <div class="d-flex justify-content-between align-items-baseline gap-2">
+                                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-baseline gap-2">
                                     <strong>{{ $comment->user?->Username ?? 'Staff member' }}</strong>
                                     <time class="small text-secondary">{{ $comment->created_at->format('M j, Y g:i A') }}</time>
                                 </div>
@@ -308,6 +308,14 @@
             font-size: .84rem;
             overflow-wrap: anywhere;
         }
+
+        @media (max-width: 575.98px) {
+            .draft-attachment { flex-direction: column; align-items: flex-start; }
+            .draft-attachment > div { min-width: 0; overflow-wrap: anywhere; }
+            .draft-file-input { flex-direction: column; gap: 8px; }
+            .draft-file-input > .form-control { width: 100%; min-width: 0; flex: auto; border-radius: 13px !important; }
+            .draft-file-input > .btn { align-self: flex-start; border-radius: 999px !important; }
+        }
     </style>
 @endpush
 
@@ -327,7 +335,7 @@
                 article.dataset.commentId = String(comment.id);
 
                 const header = document.createElement('div');
-                header.className = 'd-flex justify-content-between align-items-baseline gap-2';
+                header.className = 'd-flex flex-column flex-sm-row justify-content-between align-items-baseline gap-2';
 
                 const author = document.createElement('strong');
                 author.textContent = comment.username;

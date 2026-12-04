@@ -11,7 +11,7 @@
                     <select id="Document_ID" name="Document_ID" class="form-select" required>
                         <option value="">Select a document</option>
                         @foreach($documents as $document)
-                            <option value="{{ $document->getKey() }}" @selected(old('Document_ID') == $document->getKey())>{{ $document->Title }} ({{ $document->Types }})</option>
+                            <option value="{{ $document->getKey() }}" @selected(old('Document_ID') == $document->getKey())>#{{ $document->getKey() }} - {{ $document->Title }} ({{ $document->Types }})</option>
                         @endforeach
                     </select>
                     @if($documents->isEmpty())<div class="form-text text-danger">No authorized documents are currently available.</div>@endif

@@ -18,7 +18,7 @@
                         <option value="">Select one of your documents</option>
                         @foreach($documents as $document)
                             <option value="{{ $document->getKey() }}" @selected(old('document_id') == $document->getKey())>
-                                {{ $document->Title }} ({{ $document->Status }})
+                                #{{ $document->getKey() }} - {{ $document->Title }} ({{ $document->Status }})
                             </option>
                         @endforeach
                     </select>

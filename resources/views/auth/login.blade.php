@@ -48,6 +48,7 @@
 
         body {
             min-height: 100vh;
+            overflow-x: hidden;
             background: var(--canvas);
             color: var(--ink);
             font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;

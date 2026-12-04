@@ -3,9 +3,11 @@
 namespace Tests\Feature;
 
 use App\Models\Document;
+use App\Models\DocumentAccessRequest;
 use App\Models\DocumentComment;
 use App\Models\Task;
 use App\Models\User;
+use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
@@ -15,6 +17,29 @@ use Tests\TestCase;
 class BaselineWorkflowTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_database_seeder_removes_legacy_sample_requests(): void
+    {
+        $staff = User::factory()->staff()->create(['Email' => 'staff1@ict.local']);
+        $workstationRefresh = Document::factory()->create(['Title' => 'Workstation Refresh']);
+        Document::factory()->create(['Title' => 'Returned Equipment Request']);
+        Document::factory()->create(['Title' => 'External Vendor Service Request']);
+        $workstationTask = Task::factory()->create([
+            'Task_Description' => 'Prepare workstation refresh checklist.',
+            'User_ID' => $staff->getKey(),
+        ]);
+        $workstationTask->documents()->attach($workstationRefresh);
+
+        $this->seed(DatabaseSeeder::class);
+
+        $this->assertDatabaseMissing('documents', ['Title' => 'Workstation Refresh']);
+        $this->assertDatabaseMissing('documents', ['Title' => 'Returned Equipment Request']);
+        $this->assertDatabaseMissing('documents', ['Title' => 'External Vendor Service Request']);
+        $this->assertDatabaseMissing('tasks', [
+            'Task_Description' => 'Prepare workstation refresh checklist.',
+            'User_ID' => $staff->getKey(),
+        ]);
+    }
 
     public function test_inactive_accounts_cannot_sign_in_with_email(): void
     {
@@ -454,7 +479,7 @@ class BaselineWorkflowTest extends TestCase
             ->assertSee('Approve')
             ->assertSee('Reject');
 
-        $accessRequest = \App\Models\DocumentAccessRequest::query()->firstOrFail();
+        $accessRequest = DocumentAccessRequest::query()->firstOrFail();
         $this->patch(route('document-access-requests.handle', $accessRequest), [
             'decision' => 'approve',
         ])->assertSessionHas('success', 'Document access approved.');
@@ -483,7 +508,7 @@ class BaselineWorkflowTest extends TestCase
         $this->actingAs($rejectedRequester)
             ->post(route('documents.access-requests.store', $rejectedDocument))
             ->assertSessionHas('success', 'Document access requested.');
-        $rejectedRequest = \App\Models\DocumentAccessRequest::query()
+        $rejectedRequest = DocumentAccessRequest::query()
             ->where('Document_ID', $rejectedDocument->getKey())
             ->firstOrFail();
 
@@ -539,6 +564,56 @@ class BaselineWorkflowTest extends TestCase
 
         $this->get(route('tasks.index', ['search' => 'Coordinate the server rollout']))
             ->assertSee($task->Task_Description);
+    }
+
+    public function test_task_document_choices_and_filter_distinguish_duplicate_titles(): void
+    {
+        $staff = User::factory()->staff()->create();
+        $admin = User::factory()->admin()->create();
+        $documents = Document::factory()->count(2)->create([
+            'Title' => 'Equipment request',
+            'Status' => 'Authorized',
+            'Uploaded_By' => $staff->getKey(),
+        ]);
+        [$first, $second] = $documents->all();
+        $firstTask = Task::factory()->create(['Task_Description' => 'First task', 'User_ID' => $staff->getKey()]);
+        $secondTask = Task::factory()->create(['Task_Description' => 'Second task', 'User_ID' => $staff->getKey()]);
+        $firstTask->documents()->attach($first);
+        $secondTask->documents()->attach($second);
+
+        $firstLabel = "#{$first->getKey()} - Equipment request";
+        $secondLabel = "#{$second->getKey()} - Equipment request";
+
+        $this->actingAs($staff)->get(route('tasks.index'))
+            ->assertOk()->assertSee($firstLabel)->assertSee($secondLabel);
+        $this->get(route('tasks.index', ['document_id' => $second->getKey()]))
+            ->assertOk()->assertSee('Second task')->assertDontSee('First task');
+        $this->get(route('tasks.create'))->assertOk()
+            ->assertSee("{$firstLabel} (Authorized)")
+            ->assertSee("{$secondLabel} (Authorized)");
+        $this->get(route('tasks.show', $secondTask))->assertOk()->assertSee($secondLabel);
+
+        $this->actingAs($admin)->get(route('tasks.index'))
+            ->assertOk()
+            ->assertSee("{$firstLabel} ({$first->Types})")
+            ->assertSee("{$secondLabel} ({$second->Types})");
+        $this->get(route('admin.tasks.create'))->assertOk()
+            ->assertSee("{$firstLabel} ({$first->Types})")
+            ->assertSee("{$secondLabel} ({$second->Types})");
+        $this->post(route('admin.tasks.store'), [
+            'Document_ID' => $second->getKey(),
+            'User_ID' => $staff->getKey(),
+            'Task_Description' => 'Assign the second document',
+        ])->assertRedirect(route('tasks.index'));
+        $assignedTask = Task::query()->where('Task_Description', 'Assign the second document')->firstOrFail();
+        $this->assertDatabaseHas('document_task', [
+            'Task_ID' => $assignedTask->getKey(),
+            'Document_ID' => $second->getKey(),
+        ]);
+        $this->assertDatabaseMissing('document_task', [
+            'Task_ID' => $assignedTask->getKey(),
+            'Document_ID' => $first->getKey(),
+        ]);
     }
 
     public function test_staff_task_visibility_requires_ownership_or_explicit_document_access(): void

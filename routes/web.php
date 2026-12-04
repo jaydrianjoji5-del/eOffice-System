@@ -5,8 +5,9 @@ use App\Http\Controllers\Admin\DocumentApprovalController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DocumentAccessRequestController;
+use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\DocumentDraftController;
 use App\Http\Controllers\TaskController;
 use App\Http\Middleware\RoleMiddleware;
@@ -20,7 +21,10 @@ Route::post('/logout', [AuthController::class, 'destroy'])
     ->name('logout');
 
 Route::middleware(['auth', RoleMiddleware::class.':Staff,Admin'])->group(function () {
-    Route::get('/dashboard', [AuthController::class, 'dashboard'])->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/reports', [ReportController::class, 'index'])
+        ->middleware(RoleMiddleware::class.':Admin')
+        ->name('reports.index');
 
     Route::get('/documents', [DocumentController::class, 'index'])->name('documents.index');
     Route::get('/documents/create', [DocumentController::class, 'create'])->name('documents.create');
